@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design bez Barier – aplikacje, do których chce się wracać</title>
+<meta name="description" content="Aplikacje do terapii, komunikacji i zabawy. Sterujesz wzrokiem, głosem, klawiaturą lub dotykiem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F1EA;--surface:#FFFFFF;--ink:#1C2321;--mut:#55605C;--pri:#0E5E5A;--on-pri:#FFFFFF;--link:#0E5E5A;--tint:#EAE4D8;--acc:#0E5E5A;--on-acc:#FFFFFF;--dec:#E8846F;--on-dec:#1C2321;--t1:#F2B33D;--t2:#9CC9E8;--t3:#C9B8E8;--t4:#A8D5B5;--dmut:#D9D4CA;--focus:#0E5E5A;--focus-dk:#F2B33D}
+:root{--r-s:10px;--r-m:16px;--r-l:24px;--fs-d:clamp(2.6rem,6vw,4.75rem);--fs-h2:clamp(1.9rem,3.6vw,2.75rem)}
+*{box-sizing:border-box}
+html{scroll-padding-top:6rem}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1.125rem;line-height:1.6;color:var(--ink);background:var(--bg)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.dk :focus-visible{outline-color:var(--focus-dk)}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:#fff;padding:.75rem 1rem;z-index:20;border-radius:var(--r-s)}
+.skip:focus{top:1rem}
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.todo{font-family:"IBM Plex Mono",monospace;font-size:.8rem;background:#FFF1C2;color:#3D2A00;padding:.05rem .35rem;border-radius:4px;border:1px solid #C99A2E}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Review bar (not part of the site) */
+.review{background:#111;color:#eee;font-size:.9rem}
+.review .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding-top:.5rem;padding-bottom:.5rem}
+.review strong{font-weight:600}
+.review .sw{display:flex;flex-wrap:wrap;gap:.4rem}
+.review button{min-height:44px;display:inline-flex;align-items:center;gap:.5rem;padding:0 .85rem;border-radius:var(--r-s);border:1px solid #555;background:#222;color:#eee;font:500 .9rem "IBM Plex Sans",sans-serif;cursor:pointer}
+.review button[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
+.review button i{display:inline-flex}
+.review button i b{width:12px;height:18px;display:block}
+.review :focus-visible{outline-color:#fff}
+.review a{color:#cfd8ff}
+
+/* Site header */
+.site-h{background:var(--bg)}
+.site-h .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;padding-top:1rem;padding-bottom:1rem}
+.lockup{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.word{font-weight:600;letter-spacing:-.015em;line-height:1;font-size:1.2rem}
+.word .bz{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--link)}
+.site-h nav{margin-left:auto}
+.site-h ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem}
+.site-h nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem;border-radius:var(--r-s)}
+.site-h nav a:hover{background:var(--tint)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:54px;padding:0 1.5rem;font:600 1.05rem/1 "IBM Plex Sans",sans-serif;border-radius:var(--r-s);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+.btn.p{background:var(--pri);color:var(--on-pri)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.s{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mut)}
+.btn.s:hover{background:var(--tint)}
+.btn svg{width:20px;height:20px}
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:3rem;align-items:center;padding-top:3rem;padding-bottom:4.5rem}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.hero h1{font-size:var(--fs-d);line-height:1;letter-spacing:-.035em;font-weight:600;margin:.8rem 0 1.4rem}
+.hero h1 .hl{color:var(--link)}
+.hero .lead{font-size:1.25rem;color:var(--mut);max-width:40ch;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* Dwell demo */
+.demo{background:var(--surface);border-radius:var(--r-l);padding:1.25rem;box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 50px -24px rgba(0,0,0,.25)}
+.demo-h{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.demo-h p{margin:0;font-size:.95rem;color:var(--mut)}
+.demo-h .mono{font-size:.75rem;color:var(--mut)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.tile{position:relative;aspect-ratio:1;border:0;border-radius:var(--r-m);background:var(--c);color:var(--ink);font:600 1rem "IBM Plex Sans",sans-serif;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:.9rem;cursor:pointer;text-align:left;transition:transform .2s ease,box-shadow .2s ease}
+.tile svg.i{width:32px;height:32px}
+.tile:hover{transform:translateY(-3px)}
+.tile .ring{position:absolute;right:.6rem;top:.6rem;width:34px;height:34px;opacity:0;transition:opacity .1s}
+.tile.dwelling .ring{opacity:1}
+.tile[aria-pressed="true"]{background:var(--dec);color:var(--on-dec);transform:translateY(-8px) rotate(-2deg);box-shadow:0 16px 30px -14px rgba(0,0,0,.45)}
+.tile .chk{position:absolute;right:.7rem;top:.7rem;width:28px;height:28px;display:none}
+.tile[aria-pressed="true"] .chk{display:block}
+.demo-out{margin:1rem 0 0;font-size:.95rem;min-height:1.6em}
+.demo-set{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.9rem;color:var(--mut)}
+.demo-set button{min-height:44px;min-width:44px;padding:0 .7rem;border-radius:var(--r-s);border:0;background:var(--tint);color:var(--ink);font:500 .9rem "IBM Plex Sans",sans-serif;cursor:pointer}
+.demo-set button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+
+/* Sections */
+section.blk{padding:5rem 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;margin-bottom:2rem}
+h2{font-size:var(--fs-h2);line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:.4rem 0 0}
+.sh p{margin:0;color:var(--mut);max-width:46ch}
+
+/* Paths */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem}
+.path{display:flex;flex-direction:column;gap:2.5rem;justify-content:space-between;min-height:170px;padding:1.25rem;border-radius:var(--r-m);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:1.1rem;line-height:1.3;transition:transform .15s ease,background-color .15s ease}
+.path .ic{width:44px;height:44px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center}
+.path .ic svg{width:24px;height:24px}
+.path .ar{display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem}
+.path .ar span.small{font-weight:400;font-size:.9rem;color:var(--mut);display:block;margin-top:.35rem}
+.path .ar svg{flex:none;width:22px;height:22px}
+.path:hover{transform:translateY(-3px);background:var(--tint)}
+
+/* Apps */
+.apps{background:var(--surface)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.filters button{min-height:44px;padding:0 1rem;border-radius:999px;border:0;background:var(--tint);color:var(--ink);font:500 .95rem "IBM Plex Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.filters svg{width:18px;height:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem;list-style:none;margin:0;padding:0}
+.card{border-radius:var(--r-l);background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card .media{background:var(--c);padding:1.25rem 1.25rem 0;position:relative}
+.card .media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:12px 12px 0 0}
+.card .badge{position:absolute;left:1.75rem;top:1.75rem;background:var(--ink);color:#fff;font-size:.75rem;padding:.2rem .55rem;border-radius:6px}
+.card .b{padding:1.25rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card h3{margin:0;font-size:1.4rem;letter-spacing:-.015em;line-height:1.2}
+.card p{margin:0;font-size:1rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0;padding:0}
+.chips li{font-size:.8rem;font-weight:500;background:var(--surface);padding:.2rem .6rem;border-radius:999px}
+.card .more{margin-top:auto;padding-top:.4rem;font-weight:600}
+
+/* Mission */
+.mission .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:3rem}
+.mission h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.mission .txt p{margin:0 0 1.1rem;max-width:62ch}
+.mission .txt p.big{font-size:1.35rem;line-height:1.45;font-weight:500}
+.mission .quote{margin:2rem 0 0;padding:1.5rem;border-radius:var(--r-m);background:var(--tint);font-size:1.2rem;font-weight:500}
+
+/* Manifest */
+.dk{background:var(--ink);color:#fff}
+.dk .eyebrow{color:var(--dmut)}
+.dk .sh p{color:var(--dmut)}
+.man{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;counter-reset:m}
+.man li{counter-increment:m;padding:1.5rem;border-radius:var(--r-m);background:rgba(255,255,255,.06);display:flex;flex-direction:column;gap:1rem;font-size:1.08rem;line-height:1.5}
+.man li::before{content:counter(m,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:.85rem;width:2.4rem;height:2.4rem;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--c);color:var(--ink);font-weight:500}
+.man li.lead{grid-column:1/-1;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25;font-weight:600;letter-spacing:-.015em;background:transparent;padding:0 0 1rem}
+.man li.lead::before{display:none}
+.man li.lead{counter-increment:none}
+
+/* Learn */
+.learn .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.25rem}
+.lcard{border-radius:var(--r-m);padding:1.5rem;background:var(--surface);display:flex;flex-direction:column;gap:.75rem}
+.lcard .ic{width:48px;height:48px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center}
+.lcard .ic svg{width:26px;height:26px}
+.lcard h3{margin:0;font-size:1.25rem}
+.lcard p{margin:0;font-size:1rem;color:var(--mut)}
+
+/* Team */
+.team .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:1.25rem;list-style:none;margin:0;padding:0}
+.person .ph{aspect-ratio:1;border-radius:var(--r-m);background:var(--c);display:flex;align-items:flex-end;padding:1rem;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--ink)}
+.person h3{margin:.75rem 0 .1rem;font-size:1.1rem}
+.person p{margin:0;font-size:.95rem;color:var(--mut)}
+
+/* Join */
+.join .box{border-radius:var(--r-l);background:var(--pri);color:var(--on-pri);padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2rem;align-items:center}
+.join h2{color:inherit}
+.join p{margin:.75rem 0 0;max-width:46ch}
+.join .btn.inv{background:var(--surface);color:var(--ink)}
+.join :focus-visible{outline-color:var(--on-pri)}
+
+footer{padding:3rem 0;font-size:.95rem;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;justify-content:space-between}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+footer a{color:var(--ink)}
+
+/* Notes */
+.notes{background:#fff;border-top:6px solid #111;color:#111;padding:3rem 0 5rem;font-size:1rem}
+.notes h2{font-size:1.75rem}
+.notes .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.5rem}
+.notes h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
+.notes li{margin-bottom:.35rem;max-width:68ch}
+.tw{overflow-x:auto;border:1px solid #ccc;border-radius:8px;margin:1rem 0}
+.notes table{border-collapse:collapse;width:100%;font-size:.9rem}
+.notes th,.notes td{padding:.5rem .7rem;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+.notes thead th{background:#f2f2f2}
+.pill{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:.3rem;border:1px solid rgba(0,0,0,.25)}
+
+
+.apps-wrap{padding-top:5rem}
+.apps-title{margin:0 0 1rem}
+.app{padding:4rem 0}
+.app:nth-of-type(even){background:var(--surface)}
+.app-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:3rem 4rem;align-items:center}
+.app.flip .app-vis{order:-1}
+@media (max-width:900px){.app.flip .app-vis{order:0}}
+.app-num{display:flex;align-items:center;gap:1rem;margin:0 0 1rem;font-size:.9rem}
+.app-num .mono{color:var(--mut)}
+.app-cat{display:inline-flex;align-items:center;gap:.45rem;background:var(--c);color:#1C2321;font-weight:600;padding:.35rem .8rem;border-radius:999px}
+.app-cat svg{width:18px;height:18px}
+.app h3{font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1;letter-spacing:-.03em;margin:0 0 1rem}
+.app-d{font-size:1.15rem;line-height:1.6;margin:0 0 2rem;max-width:46ch}
+.app-facts{margin:0 0 2rem;display:grid;gap:0;max-width:440px}
+.app-facts div{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.7rem 0;border-top:1px solid var(--tint)}
+.app-facts dt{color:var(--mut);font-size:.95rem}
+.app-facts dd{margin:0;font-weight:500}
+.app-vis{position:relative;padding:2.5rem 2.5rem 0 0}
+.app.flip .app-vis{padding:2.5rem 0 0 2.5rem}
+.app-vis img{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;border-radius:var(--r-m);box-shadow:0 24px 50px -28px rgba(0,0,0,.45)}
+.deco .d1{position:absolute;right:0;top:0;width:78%;height:82%;background:var(--c);border-radius:var(--r-l)}
+.app.flip .deco .d1{right:auto;left:0}
+.deco .d2{position:absolute;left:-14px;bottom:-14px;width:64px;height:64px;border-radius:14px;background:var(--tint)}
+.app.flip .deco .d2{left:auto;right:-14px}
+.deco .d3{position:absolute;right:-18px;top:-18px;z-index:1;width:76px;height:76px;border-radius:18px;background:var(--dec);color:#1C2321;display:flex;align-items:center;justify-content:center;transform:rotate(6deg);box-shadow:0 12px 24px -12px rgba(0,0,0,.4)}
+.app.flip .deco .d3{right:auto;left:-18px;transform:rotate(-6deg)}
+.deco .d3 svg{width:34px;height:34px}
+.app[style*="--dec"] .deco .d3{background:var(--t1)}
+@media (max-width:640px){.app-facts div{grid-template-columns:1fr;gap:.1rem}.deco .d3{right:-6px}.app.flip .deco .d3{left:-6px}}
+@media (max-width:640px){section.blk{padding:3.5rem 0}.site-h nav{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.tile[aria-pressed="true"]{transform:none}.tile:hover,.path:hover,.btn.p:hover{transform:none}}
+@media (forced-colors:active){.tile,.path,.card,.lcard,.btn,.filters button,.demo-set button{border:2px solid ButtonText}.tile[aria-pressed="true"],.filters button[aria-pressed="true"]{outline:4px solid Highlight}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="mk" viewBox="0 0 112 112">
+<g style="stroke:var(--ink)" stroke-width="3">
+<rect x="4" y="16" width="28" height="28" rx="3" style="fill:var(--t2)"/>
+<rect x="40" y="16" width="28" height="28" rx="3" style="fill:var(--ink)"/>
+<rect x="4" y="52" width="28" height="28" rx="3" style="fill:var(--surface)"/>
+<rect x="40" y="52" width="28" height="28" rx="3" style="fill:var(--t1)"/>
+<rect x="76" y="52" width="28" height="28" rx="3" style="fill:var(--surface)"/>
+<rect x="4" y="88" width="28" height="28" rx="3" style="fill:var(--t3)"/>
+<rect x="40" y="88" width="28" height="28" rx="3" style="fill:var(--surface)"/>
+<rect x="76" y="88" width="28" height="28" rx="3" style="fill:var(--t4)"/>
+</g>
+<rect x="77.5" y="17.5" width="25" height="25" rx="3" fill="none" style="stroke:var(--mut)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="84" y="2" width="28" height="28" rx="3" style="fill:var(--dec);stroke:var(--ink)" stroke-width="3"/>
+</symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></g></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></g></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l2 2"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
+<symbol id="i-paint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.6-1.4.4-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></g></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></g></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--surface)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="site-h">
+<div class="wrap">
+<a class="lockup" href="#tresc" aria-label="Design bez Barier, strona główna"><svg width="40" height="40" aria-hidden="true"><use href="#mk"/></svg><span class="word">design <span class="bz">bez</span> barier</span></a>
+<nav aria-label="Główna"><ul>
+<li><a href="#aplikacje">Aplikacje</a></li>
+<li><a href="#manifest">Manifest</a></li>
+<li><a href="#ekipa">Ekipa</a></li>
+<li><a href="#razem">Kontakt</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main id="tresc">
+<section class="hero" aria-labelledby="h-hero">
+<div class="wrap">
+<div>
+<h1 id="h-hero">Aplikacje, do których <span class="hl">chce się wracać.</span></h1>
+<p class="lead">Do terapii, komunikacji i zabawy. Sterujesz wzrokiem, głosem, klawiaturą lub dotykiem.</p>
+<div class="cta">
+<a class="btn p" href="#aplikacje">Zobacz aplikacje <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="btn s" href="#razem">Napisz do nas</a>
+</div>
+</div>
+
+<div class="demo" role="group" aria-labelledby="demo-t">
+<div class="demo-h">
+<p id="demo-t"><strong style="color:var(--ink)">Zatrzymaj wzrok na polu.</strong></p>
+<div class="demo-set" role="group" aria-label="Czas zatwierdzania">
+
+<button type="button" data-d="800" aria-pressed="false">0,8 s</button>
+<button type="button" data-d="1500" aria-pressed="true">1,5 s</button>
+<button type="button" data-d="3000" aria-pressed="false">3 s</button>
+</div>
+</div>
+<div class="board">
+<button class="tile" type="button" aria-pressed="false" style="--c:var(--t2)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Mówię<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/><circle class="arc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+<button class="tile" type="button" aria-pressed="false" style="--c:var(--t1)"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Gram<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/><circle class="arc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+<button class="tile" type="button" aria-pressed="false" style="--c:var(--t3)"><svg class="i" aria-hidden="true"><use href="#i-paint"/></svg>Odkrywam<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/><circle class="arc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+<button class="tile" type="button" aria-pressed="false" style="--c:var(--t4)"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Wygrywam<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/><circle class="arc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+<button class="tile" type="button" aria-pressed="false" style="--c:var(--tint)"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Patrzę<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/><circle class="arc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+<button class="tile" type="button" aria-pressed="false" style="--c:var(--t2)"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Klaszczę<svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/><circle class="arc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><svg class="chk" aria-hidden="true"><use href="#i-check"/></svg></button>
+</div>
+<p class="demo-out" id="demo-out" aria-live="polite">Wybór bez klikania.</p>
+</div>
+</div>
+</section>
+
+
+<div id="aplikacje" class="apps-wrap"><div class="wrap"><h2 class="apps-title">Aplikacje</h2></div>
+<section class="app" aria-labelledby="app-aac" style="--c:var(--t2)">
+<div class="wrap app-in">
+<div class="app-txt">
+<p class="app-num"><span class="mono">01</span><span class="app-cat"><svg aria-hidden="true"><use href="#i-chat"/></svg>Komunikacja</span></p>
+<h3 id="app-aac">AAC App</h3>
+<p class="app-d">Tablica komunikacyjna w przeglądarce. Dziecko wybiera obrazki, a aplikacja czyta je na głos, żeby mogło powiedzieć, czego chce i jak się czuje. Rodzic lub terapeuta tworzy własne tablice ze zdjęciami i przenosi je między domem, przedszkolem i szkołą.</p>
+<a class="btn p" href="https://izaszewczyk568-hash.github.io/aac-app/">Otwórz<span class="vh"> AAC App</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+<div class="app-vis">
+<div class="deco" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"><svg><use href="#i-chat"/></svg></span></div>
+<img src="assets/img/aac.jpg" alt="Ekran startowy AAC App z wyborem księgi.">
+</div>
+</div>
+</section>
+<section class="app flip" aria-labelledby="app-hoops" style="--c:var(--t1)">
+<div class="wrap app-in">
+<div class="app-txt">
+<p class="app-num"><span class="mono">02</span><span class="app-cat"><svg aria-hidden="true"><use href="#i-mic"/></svg>Rytm</span></p>
+<h3 id="app-hoops">Rytmiczna Koszykówka</h3>
+<p class="app-d">Gra rytmiczna z mikrofonem. Klaszczesz w rytm metronomu, a każde trafienie wrzuca piłkę do kosza. Służy do ćwiczenia koncentracji, słuchania i łączenia ruchu z dźwiękiem.</p>
+<a class="btn p" href="https://rytmiczne-kosze-977350121922.europe-west2.run.app">Otwórz<span class="vh"> Rytmiczna Koszykówka</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+<div class="app-vis">
+<div class="deco" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"><svg><use href="#i-mic"/></svg></span></div>
+<img src="assets/img/hoops.jpg" alt="Rytmiczna Koszykówka: boisko z koszem i panel rytmu.">
+</div>
+</div>
+</section>
+<section class="app" aria-labelledby="app-drums" style="--c:var(--dec)">
+<div class="wrap app-in">
+<div class="app-txt">
+<p class="app-num"><span class="mono">03</span><span class="app-cat"><svg aria-hidden="true"><use href="#i-music"/></svg>Muzyka</span></p>
+<h3 id="app-drums">Perkusja</h3>
+<p class="app-d">Zestaw perkusyjny sterowany wzrokiem. Wystarczy spojrzeć na bęben albo talerz, żeby zagrał. W trybie ciągłym instrument gra w pętli, dopóki nie spojrzysz na niego ponownie, więc można układać własne rytmy.</p>
+<a class="btn p" href="https://perkusja-eyetracker.ai.studio">Otwórz<span class="vh"> Perkusja</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+<div class="app-vis">
+<div class="deco" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"><svg><use href="#i-music"/></svg></span></div>
+<img src="assets/img/drums.jpg" alt="Ekran startowy perkusji sterowanej wzrokiem.">
+</div>
+</div>
+</section>
+<section class="app flip" aria-labelledby="app-memory" style="--c:var(--t3)">
+<div class="wrap app-in">
+<div class="app-txt">
+<p class="app-num"><span class="mono">04</span><span class="app-cat"><svg aria-hidden="true"><use href="#i-star"/></svg>Pamięć</span></p>
+<h3 id="app-memory">Memory</h3>
+<p class="app-d">Klasyczna gra w pary, w której karty odkrywa się wzrokiem. Wystarczy chwilę popatrzeć na kartę, żeby ją odwrócić. Służy do ćwiczenia pamięci i skupiania wzroku.</p>
+<a class="btn p" href="https://memory-977350121922.europe-west2.run.app">Otwórz<span class="vh"> Memory</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+<div class="app-vis">
+<div class="deco" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"><svg><use href="#i-star"/></svg></span></div>
+<img src="assets/img/memory.jpg" alt="Ekran powitalny gry Memory z wyborem poziomu.">
+</div>
+</div>
+</section>
+<section class="app" aria-labelledby="app-scratch" style="--c:var(--t4)">
+<div class="wrap app-in">
+<div class="app-txt">
+<p class="app-num"><span class="mono">05</span><span class="app-cat"><svg aria-hidden="true"><use href="#i-eye"/></svg>Kierowanie wzroku</span></p>
+<h3 id="app-scratch">Zdrapka</h3>
+<p class="app-d">Obrazek jest ukryty pod powłoką jak na zdrapce. Tam, gdzie patrzysz, powłoka znika. Służy do ćwiczenia pola widzenia i kierowania wzroku na różne części ekranu.</p>
+<a class="btn p" href="https://magiczna-zdrapka.ai.studio/">Otwórz<span class="vh"> Zdrapka</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+<div class="app-vis">
+<div class="deco" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"><svg><use href="#i-eye"/></svg></span></div>
+<img src="assets/img/scratch.jpg" alt="Zdrapka: srebrna powłoka zakrywająca obrazek.">
+</div>
+</div>
+</section>
+</div>
+
+
+<section class="blk dk" id="manifest" aria-labelledby="h-man">
+<div class="wrap">
+<div class="sh"><div><h2 id="h-man">Manifest</h2></div></div>
+<ol class="man">
+<li class="lead">Nie chcemy tworzyć kolejnych aplikacji, które wyglądają jak cyfrowe wyposażenie gabinetu rehabilitacyjnego.</li>
+<li style="--c:var(--t1)">Dzieci z niepełnosprawnościami zasługują na równie piękne, kreatywne, angażujące i dopracowane produkty cyfrowe jak ich rówieśnicy.</li>
+<li style="--c:var(--t2)">Nie utożsamiamy dostępności z uproszczoną estetyką, a rehabilitacji z nudnymi ćwiczeniami. Nie chcemy infantylizować naszych użytkowników ani budować komunikacji wokół ich ograniczeń.</li>
+<li style="--c:var(--t3)">Inspirujemy się światem gier, storytellingiem, interaktywnymi doświadczeniami i nowoczesnym projektowaniem produktów cyfrowych.</li>
+<li style="--c:var(--t4)">Chcemy tworzyć aplikacje, do których dzieci wracają nie tylko dlatego, że muszą ćwiczyć, ale dlatego, że chcą z nich korzystać.</li>
+<li style="--c:var(--t3)">W czasach AI wiele można. Sztuczna inteligencja obniża bariery tworzenia oprogramowania i oddaje projektowanie w ręce ludzi, którzy najlepiej znają potrzeby dzieci. Chętnie pokażemy, jak to robić.</li>
+<li style="--c:var(--t1)">Technologia ma wspierać terapeutów, a nie ich zastępować.</li>
+</ol>
+</div>
+</section>
+
+
+<section class="blk team" id="ekipa" aria-labelledby="h-team" style="background:var(--surface)">
+<div class="wrap">
+<div class="sh"><div><h2 id="h-team">Ekipa</h2></div></div>
+<ul class="grid">
+<li class="person"><div class="ph" style="--c:var(--t2)"></div><h3>[Imię Nazwisko]</h3><p>[rola w ekipie]</p></li>
+<li class="person"><div class="ph" style="--c:var(--t1)"></div><h3>[Imię Nazwisko]</h3><p>[rola w ekipie]</p></li>
+<li class="person"><div class="ph" style="--c:var(--t3)"></div><h3>[Imię Nazwisko]</h3><p>[rola w ekipie]</p></li>
+<li class="person"><div class="ph" style="--c:var(--t4)"></div><h3>[Imię Nazwisko]</h3><p>[rola w ekipie]</p></li>
+</ul>
+</div>
+</section>
+
+<section class="blk join" id="razem" aria-labelledby="h-join">
+<div class="wrap"><div class="box">
+<div><h2 id="h-join">Działajmy razem</h2><p>Masz pomysł na narzędzie albo go potrzebujesz? Napisz.</p></div>
+<div class="cta"><a class="btn inv" href="mailto:kontakt@designbezbarier.pl">Napisz do nas <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</div></div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><a class="lockup" href="#tresc"><svg width="32" height="32" aria-hidden="true"><use href="#mk"/></svg><span class="word">design <span class="bz">bez</span> barier</span></a></div>
+<nav aria-label="Stopka"><ul><li><a href="#aplikacje">Aplikacje</a></li><li><a href="#ekipa">Ekipa</a></li></ul></nav>
+<ul><li>Deklaracja dostępności</li><li>Polityka prywatności</li></ul>
+</div>
+</footer>
+
+
+<script>
+(function(){
+  // Dwell demo
+  var dwell=1500, out=document.getElementById('demo-out');
+  var setB=document.querySelectorAll('.demo-set [data-d]');
+  setB.forEach(function(b){b.addEventListener('click',function(){dwell=+b.dataset.d;setB.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});});});
+  var tiles=document.querySelectorAll('.tile');
+  function select(t){tiles.forEach(function(x){x.setAttribute('aria-pressed',String(x===t));});out.textContent='Wybrano: '+t.textContent.trim()+'.';}
+  tiles.forEach(function(t){
+    var arc=t.querySelector('.arc'),start=0,raf=0;
+    function stop(){cancelAnimationFrame(raf);t.classList.remove('dwelling');arc.setAttribute('stroke-dashoffset','94.25');}
+    function step(now){if(!start)start=now;var p=Math.min((now-start)/dwell,1);arc.setAttribute('stroke-dashoffset',String(94.25*(1-p)));if(p<1){raf=requestAnimationFrame(step);}else{stop();select(t);}}
+    t.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;if(t.getAttribute('aria-pressed')==='true')return;start=0;t.classList.add('dwelling');raf=requestAnimationFrame(step);});
+    t.addEventListener('pointerleave',stop);
+    t.addEventListener('click',function(){stop();select(t);});
+  });
+
+})();
+</script>
+</body>
+</html>
